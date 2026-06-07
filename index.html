@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASAT Pancasila Kelas 2</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:#f4f6ff;
+padding:20px;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+}
+
+.container{
+background:white;
+max-width:800px;
+width:100%;
+padding:25px;
+border-radius:20px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+h1{
+text-align:center;
+color:#d63031;
+margin-bottom:10px;
+}
+
+.subtitle{
+text-align:center;
+margin-bottom:20px;
+color:#555;
+}
+
+.info{
+display:flex;
+justify-content:space-between;
+margin-bottom:15px;
+font-weight:bold;
+}
+
+.question{
+font-size:22px;
+font-weight:bold;
+margin-bottom:20px;
+line-height:1.5;
+}
+
+.option{
+display:block;
+width:100%;
+padding:15px;
+margin-bottom:10px;
+border:none;
+border-radius:10px;
+background:#ecf0f1;
+cursor:pointer;
+font-size:16px;
+text-align:left;
+}
+
+.option:hover{
+background:#dfe6e9;
+}
+
+#result{
+display:none;
+text-align:center;
+}
+
+.score{
+font-size:50px;
+font-weight:bold;
+color:#27ae60;
+margin:20px 0;
+}
+
+.restart{
+background:#27ae60;
+color:white;
+padding:15px 25px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="quiz">
+
+<h1>ASAT Pancasila Kelas 2</h1>
+<p class="subtitle">25 Soal Pilihan Ganda</p>
+
+<div class="info">
+<span id="nomor">Soal 1</span>
+<span id="nilai">Skor: 0</span>
+</div>
+
+<div id="pertanyaan" class="question"></div>
+
+<div id="pilihan"></div>
+
+</div>
+
+<div id="result">
+<h1>🎉 Selamat 🎉</h1>
+<p>Kamu telah menyelesaikan kuis</p>
+<div id="skorAkhir" class="score"></div>
+<button class="restart" onclick="location.reload()">Ulangi Kuis</button>
+</div>
+
+</div>
+
+<script>
+
+const soal = [
+
+{
+q:"Ciri fisik yang mudah dilihat adalah ....",
+o:["Hobi","Warna rambut","Makanan kesukaan"],
+a:1
+},
+{
+q:"Setiap anak memiliki ciri fisik yang ....",
+o:["Sama","Berbeda","Seragam"],
+a:1
+},
+{
+q:"Saat teman berbeda pendapat kita harus ....",
+o:["Menghargai","Marah","Mengejek"],
+a:0
+},
+{
+q:"Perbedaan membuat hidup menjadi ....",
+o:["Rukun","Bertengkar","Sedih"],
+a:0
+},
+{
+q:"Nama dan umur termasuk ....",
+o:["Identitas diri","Permainan","Hobi"],
+a:0
+},
+{
+q:"Seragam sekolah merupakan salah satu ....",
+o:["Identitas sekolah","Mainan","Pekerjaan"],
+a:0
+},
+{
+q:"Indonesia memiliki banyak ....",
+o:["Suku bangsa","Benua","Negara"],
+a:0
+},
+{
+q:"Walaupun berbeda suku kita harus tetap ....",
+o:["Bersatu","Bermusuhan","Menjauh"],
+a:0
+},
+{
+q:"Teman yang berbeda agama harus kita ....",
+o:["Hormati","Ejek","Jauhi"],
+a:0
+},
+{
+q:"Menghargai teman yang sedang beribadah menunjukkan sikap ....",
+o:["Toleransi","Malas","Sombong"],
+a:0
+},
+{
+q:"Saat guru menjelaskan pelajaran kita harus ....",
+o:["Mendengarkan","Mengobrol","Tidur"],
+a:0
+},
+{
+q:"Mengucapkan salam kepada guru adalah sikap ....",
+o:["Sopan","Usil","Malas"],
+a:0
+},
+{
+q:"Meja dan kursi termasuk benda yang ada di ....",
+o:["Rumah","Pasar","Gunung"],
+a:0
+},
+{
+q:"Lemari digunakan untuk ....",
+o:["Menyimpan barang","Mandi","Memasak"],
+a:0
+},
+{
+q:"Semboyan bangsa Indonesia adalah ....",
+o:["Bhinneka Tunggal Ika","Garuda Pancasila","Indonesia Raya"],
+a:0
+},
+{
+q:"Arti Bhinneka Tunggal Ika adalah ....",
+o:["Berbeda-beda tetapi tetap satu","Satu untuk semua","Kerja bersama"],
+a:0
+},
+{
+q:"Lingkungan yang bersih terlihat ....",
+o:["Rapi","Kotor","Bau"],
+a:0
+},
+{
+q:"Sampah harus dibuang ke ....",
+o:["Tempat sampah","Sungai","Jalan"],
+a:0
+},
+{
+q:"Membersihkan rumah bersama keluarga merupakan ....",
+o:["Kerja sama","Pertengkaran","Permainan"],
+a:0
+},
+{
+q:"Membantu ibu menyapu adalah contoh ....",
+o:["Kerja sama di rumah","Bermain","Bolos"],
+a:0
+},
+{
+q:"Siskamling bertujuan menjaga ....",
+o:["Keamanan","Permainan","Belanja"],
+a:0
+},
+{
+q:"Contoh kegiatan siskamling adalah ....",
+o:["Ronda malam","Berenang","Piknik"],
+a:0
+},
+{
+q:"Piket kelas merupakan contoh kerja sama di ....",
+o:["Sekolah","Pasar","Kebun"],
+a:0
+},
+{
+q:"Sapu digunakan untuk ....",
+o:["Menyapu lantai","Memasak","Mencuci piring"],
+a:0
+},
+{
+q:"Kemoceng digunakan untuk ....",
+o:["Membersihkan debu","Menyiram tanaman","Menulis"],
+a:0
+}
+
+];
+
+let nomor=0;
+let skor=0;
+
+function tampilSoal(){
+
+if(nomor===soal.length){
+
+document.getElementById("quiz").style.display="none";
+document.getElementById("result").style.display="block";
+
+let nilai=Math.round((skor/soal.length)*100);
+
+document.getElementById("skorAkhir").innerHTML=nilai;
+
+return;
+}
+
+document.getElementById("nomor").innerHTML=
+"Soal "+(nomor+1)+" / "+soal.length;
+
+document.getElementById("nilai").innerHTML=
+"Benar: "+skor;
+
+document.getElementById("pertanyaan").innerHTML=
+soal[nomor].q;
+
+let html="";
+
+soal[nomor].o.forEach((opsi,index)=>{
+
+html += `
+<button class="option"
+onclick="jawab(${index})">
+${String.fromCharCode(65+index)}. ${opsi}
+</button>
+`;
+
+});
+
+document.getElementById("pilihan").innerHTML=html;
+}
+
+function jawab(pilih){
+
+if(pilih===soal[nomor].a){
+skor++;
+}
+
+nomor++;
+tampilSoal();
+}
+
+tampilSoal();
+
+</script>
+
+</body>
+</html>
